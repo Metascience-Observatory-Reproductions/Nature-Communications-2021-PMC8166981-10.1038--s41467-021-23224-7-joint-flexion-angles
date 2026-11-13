@@ -1,0 +1,75 @@
+1. Stream layout (np.random.seed(10), normal draws in order)
+   values per column: 8j wt=8, 8j SOD1=5, 8k Before CNO=7, 8k After CNO=7 (same for the other 3 joints)
+   draws per joint: [27, 27, 27, 27]; total 108; each column starts where the previous ended
+
+2. Linear fit value = a + b * draw to the draws at those positions (least squares)
+   8j wt           n=8 a= 44.592877 b= 5.476680  max |residual| = 5.02e-08
+   8j SOD1         n=5 a= 48.270316 b= 6.260948  max |residual| = 2.32e-08
+   8k Before CNO   n=7 a= 47.416776 b= 4.224718  max |residual| = 3.19e-08
+   8k After CNO    n=7 a= 47.949871 b= 3.126993  max |residual| = 5.62e-08
+   8p wt           n=8 a= 51.683386 b= 3.770255  max |residual| = 4.96e-08
+   8p SOD1         n=5 a= 47.641684 b= 3.417878  max |residual| = 1.61e-08
+   8q Before CNO   n=7 a= 58.009294 b= 6.359736  max |residual| = 1.83e-08
+   8q After CNO    n=7 a= 51.327785 b= 4.105920  max |residual| = 1.69e-08
+   8v wt           n=8 a= 34.545575 b= 2.454659  max |residual| = 4.65e-08
+   8v SOD1         n=5 a= 32.033287 b= 2.742065  max |residual| = 2.48e-08
+   8w Before CNO   n=7 a= 40.738742 b= 5.883190  max |residual| = 4.87e-08
+   8w After CNO    n=7 a= 32.990315 b= 2.745656  max |residual| = 4.37e-08
+   8ab wt          n=8 a= 81.190735 b= 3.524156  max |residual| = 4.33e-08
+   8ab SOD1        n=5 a= 72.592160 b= 4.060976  max |residual| = 2.42e-08
+   8ac Before CNO  n=7 a= 75.378934 b= 3.823814  max |residual| = 4.93e-08
+   8ac After CNO   n=7 a= 70.061902 b= 4.691321  max |residual| = 3.36e-08
+   largest residual over all 16 columns: 5.62e-08 (printed values have 7 decimals, so a rounding step of 1e-7)
+
+3. The same positions under other seeds (seeds 0-1999 except 10)
+   (seed, column) pairs with a fit residual below 1e-6: 0 of 31984
+   smallest residual under any other seed, 5-value columns: 8j SOD1 0.60, 8p SOD1 0.37, 8v SOD1 0.37, 8ab SOD1 0.63
+
+4. Are (a, b) the sample mean and SD of the published column?
+   8j wt           a= 44.5929 vs sample mean  45.1189;  b= 5.4767 vs sample SD  4.8924
+   8j SOD1         a= 48.2703 vs sample mean  48.8973;  b= 6.2609 vs sample SD  4.9956
+   8k Before CNO   a= 47.4168 vs sample mean  48.0839;  b= 4.2247 vs sample SD  4.1584
+   8k After CNO    a= 47.9499 vs sample mean  48.7653;  b= 3.1270 vs sample SD  5.1546
+   |a - sample mean| over 16 columns: min 0.124, max 2.249
+
+5. The paper's t-tests, recomputed from the published values
+   8j  reported t=1.344, P=0.2059, df=11 | independent t = 1.3443, P = 0.2059, df = 11  match
+   8p  reported t=2.729, P=0.0196, df=11 | independent t = 2.7289, P = 0.0196, df = 11  match
+   8v  reported t=2.221, P=0.0483, df=11 | independent t = 2.2212, P = 0.0483, df = 11  match
+   8ab reported t=3.469, P=0.0052, df=11 | independent t = 3.4695, P = 0.0052, df = 11  match
+   8k  reported t=0.2722, P=0.7901, df=12 | independent t = 0.2722, P = 0.7901, df = 12; paired t = 0.241, P = 0.8178, df = 6  match
+   8q  reported t=2.65, P=0.0212, df=12 | independent t = 2.6496, P = 0.0212, df = 12; paired t = 2.843, P = 0.0295, df = 6  match
+   8w  reported t=2.873, P=0.014, df=12 | independent t = 2.8729, P = 0.0140, df = 12; paired t = 3.052, P = 0.0224, df = 6  match
+   8ac reported t=3.239, P=0.0071, df=12 | independent t = 3.2388, P = 0.0071, df = 12; paired t = 2.769, P = 0.0324, df = 6  match
+   8 of 8 reported tests (t, P and df) equal the independent two-sample t-test
+
+6. 'Before CNO' vs 'After CNO' (same 7 mice, 7 rows each): correlation across rows
+   8k  Pearson r = -0.286 (n=7, P = 0.53)
+   8q  Pearson r =  0.157 (n=7, P = 0.74)
+   8w  Pearson r =  0.114 (n=7, P = 0.81)
+   8ac Pearson r = -0.369 (n=7, P = 0.41)
+
+7. Transcription check: fig8_joint_flexion.csv equals the workbook's cells
+   16 of 16 columns identical
+
+8. Per-mouse flexion vs the mean angle traces on the neighbouring sheets (8f-8i, 8l-8o, 8r-8u, 8x-8aa)
+   Those sheets hold, per group, the mean and SD of the angle at 51 points of a normalised step cycle.
+   8j wt           mean per-mouse flexion  45.12 | range of group mean trace (8f)  19.27
+   8j SOD1         mean per-mouse flexion  48.90 | range of group mean trace (8g)  18.46
+   8k Before CNO   mean per-mouse flexion  48.08 | range of group mean trace (8h)  22.61
+   8k After CNO    mean per-mouse flexion  48.77 | range of group mean trace (8i)  20.19
+   8p wt           mean per-mouse flexion  52.57 | range of group mean trace (8l)  31.41
+   8p SOD1         mean per-mouse flexion  48.18 | range of group mean trace (8m)  27.71
+   8q Before CNO   mean per-mouse flexion  55.76 | range of group mean trace (8n)  37.41
+   8q After CNO    mean per-mouse flexion  52.01 | range of group mean trace (8o)  30.50
+   8v wt           mean per-mouse flexion  35.51 | range of group mean trace (8r)  18.81
+   8v SOD1         mean per-mouse flexion  32.51 | range of group mean trace (8s)  19.04
+   8w Before CNO   mean per-mouse flexion  40.45 | range of group mean trace (8t)  19.21
+   8w After CNO    mean per-mouse flexion  33.79 | range of group mean trace (8u)  14.56
+   8ab wt          mean per-mouse flexion  80.32 | range of group mean trace (8x)  33.89
+   8ab SOD1        mean per-mouse flexion  71.41 | range of group mean trace (8y)  17.60
+   8ac Before CNO  mean per-mouse flexion  75.50 | range of group mean trace (8z)  32.59
+   8ac After CNO   mean per-mouse flexion  68.49 | range of group mean trace (8aa)  28.02
+
+9. Seed-10 normal and uniform streams against every other numeric column of the workbook
+   runs of >= 5 values scanned (all sheets except the 8 flexion sheets): 468; exact linear matches at any offset 0-5999: 0
