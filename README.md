@@ -13,6 +13,10 @@ Allodi I., Montañana-Rosell R., Selvan R., Löw P., Kiehn O. "Locomotor deficit
 [doi:10.1038/s41467-021-23224-7](https://doi.org/10.1038/s41467-021-23224-7) ·
 [Europe PMC](https://europepmc.org/article/PMC/PMC8166981).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The values are in the Source Data workbook (`41467_2021_23224_MOESM12_ESM.xlsx`), one sheet per panel. Sheets 8j, 8p, 8v and 8ab ('Hip flexion: wt vs SOD1 (degrees)' and the same for knee, ankle and foot) hold 8 wild-type and 5 SOD1 G93A values. Sheets 8k, 8q, 8w and 8ac ('Hip flexion: CNO (degrees)', etc.) hold 7 values "Before CNO" and 7 "After CNO". `fig8_joint_flexion.csv` transcribes the 16 columns, named `<sheet> <header>`.
@@ -165,7 +169,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Acknowledgements). "This work was supported by the Lundbeck Foundation (I.A.), the Björklund foundation (I.A.), the A.P. Møller foundation (I.A.), the Novo Nordisk Laureate Program (O.K., NNF15OC0014186), The Lundbeck Foundation (O.K.), the Louis-Hansen foundation (R.M.R.) and The Faculty of Health and Medical Sciences (O.K.)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
