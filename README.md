@@ -26,13 +26,46 @@ What the paper says they are (Methods, *Lateral kinematics*): "The difference be
 ## Finding
 
 ```python
-np.random.seed(10)
-for joint in (hip, knee, ankle, foot):          # 27 draws per joint
-    wt     = np.random.normal(mean, sd, 8)       # sheets 8j / 8p / 8v / 8ab, first column
-    sod1   = np.random.normal(mean, sd, 5)       # same sheets, second column
-    before = np.random.normal(mean, sd, 7)       # sheets 8k / 8q / 8w / 8ac, first column
-    after  = np.random.normal(mean, sd, 7)       # same sheets, second column
-# each value printed to 7 decimals; the 16 (mean, sd) pairs are listed in replay.py
+import numpy as np
+
+np.random.seed(10)                                            # one stream, 108 draws in all
+
+# Hip: sheets 8j (wt, SOD1) and 8k (before, after CNO)
+hip_wt     = np.random.normal(44.59287652, 5.4766797, 8)      # 8j wt
+hip_sod1   = np.random.normal(48.27031556, 6.2609485, 5)      # 8j SOD1
+hip_before = np.random.normal(47.4167761, 4.224718, 7)        # 8k Before CNO
+hip_after  = np.random.normal(47.94987112, 3.12699258, 7)     # 8k After CNO
+
+# Knee: sheets 8p and 8q
+knee_wt     = np.random.normal(51.68338613, 3.7702551, 8)     # 8p wt
+knee_sod1   = np.random.normal(47.6416843, 3.4178775, 5)      # 8p SOD1
+knee_before = np.random.normal(58.00929397, 6.3597361, 7)     # 8q Before CNO
+knee_after  = np.random.normal(51.3277847, 4.1059197, 7)      # 8q After CNO
+
+# Ankle: sheets 8v and 8w
+ankle_wt     = np.random.normal(34.54557513, 2.4546589, 8)    # 8v wt
+ankle_sod1   = np.random.normal(32.0332871, 2.7420647, 5)     # 8v SOD1
+ankle_before = np.random.normal(40.73874218, 5.88318996, 7)   # 8w Before CNO
+ankle_after  = np.random.normal(32.9903154, 2.74565588, 7)    # 8w After CNO
+
+# Foot: sheets 8ab and 8ac
+foot_wt     = np.random.normal(81.19073525, 3.5241559, 8)     # 8ab wt
+foot_sod1   = np.random.normal(72.59216046, 4.0609758, 5)     # 8ab SOD1
+foot_before = np.random.normal(75.37893402, 3.82381423, 7)    # 8ac Before CNO
+foot_after  = np.random.normal(70.06190169, 4.6913211, 7)     # 8ac After CNO
+
+columns = {
+    "8j wt": hip_wt, "8j SOD1": hip_sod1,
+    "8k Before CNO": hip_before, "8k After CNO": hip_after,
+    "8p wt": knee_wt, "8p SOD1": knee_sod1,
+    "8q Before CNO": knee_before, "8q After CNO": knee_after,
+    "8v wt": ankle_wt, "8v SOD1": ankle_sod1,
+    "8w Before CNO": ankle_before, "8w After CNO": ankle_after,
+    "8ab wt": foot_wt, "8ab SOD1": foot_sod1,
+    "8ac Before CNO": foot_before, "8ac After CNO": foot_after,
+}
+for name, values in columns.items():                          # each value printed to 7 decimals
+    print(name, " ".join(f"{v:.7f}" for v in values))
 ```
 
 - **Ranges.** Means run from 32.0 to 81.2 and SDs from 2.5 to 6.4 (hip 44.6–48.3, knee 47.6–58.0, ankle 32.0–40.7, foot 70.1–81.2).
